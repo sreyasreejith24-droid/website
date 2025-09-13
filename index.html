@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to My Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        /* Hello text animation */
+        .hello-text {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #9966cc;
+            text-shadow: 0 0 20px #9966cc, 0 0 40px #9966cc, 0 0 60px #9966cc;
+            animation: popIn 1.5s ease-out forwards;
+            margin-bottom: 2rem;
+            font-family: 'Georgia', serif;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Input section */
+        .input-section {
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2s forwards;
+        }
+
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-box {
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border: 2px solid #9966cc;
+            border-radius: 25px;
+            background: rgba(153, 102, 204, 0.1);
+            color: #ffffff;
+            outline: none;
+            margin-bottom: 20px;
+            width: 300px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .input-box::placeholder {
+            color: #cccccc;
+        }
+
+        .input-box:focus {
+            border-color: #bb77dd;
+            box-shadow: 0 0 20px rgba(153, 102, 204, 0.5);
+            transform: scale(1.05);
+        }
+
+        .submit-btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #9966cc, #bb77dd);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(153, 102, 204, 0.4);
+        }
+
+        /* Sweet message popup */
+        .message-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            border: 2px solid #9966cc;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            text-align: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .message-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .message-text {
+            color: #9966cc;
+            font-size: 1.3rem;
+            font-weight: bold;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(153, 102, 204, 0.3);
+        }
+
+        .close-btn {
+            background: #9966cc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: #bb77dd;
+            transform: scale(1.05);
+        }
+
+        /* Background animation */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #9966cc;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .hello-text {
+                font-size: 2.5rem;
+            }
+            .input-box {
+                width: 250px;
+                font-size: 1rem;
+            }
+            .message-popup {
+                max-width: 300px;
+                margin: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated stars background -->
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <h1 class="hello-text">HELLO!</h1>
+        
+        <div class="input-section">
+            <input type="text" class="input-box" id="nameInput" placeholder="Enter your name here..." maxlength="30">
+            <button class="submit-btn" onclick="showMessage()">✨ Click Me ✨</button>
+        </div>
+    </div>
+
+    <!-- Message popup -->
+    <div class="message-popup" id="messagePopup">
+        <div class="message-text" id="messageText"></div>
+        <button class="close-btn" onclick="closeMessage()">Close</button>
+    </div>
+
+    <script>
+        // Database of name meanings
+        const nameMeanings = {
+            // Popular names with meanings
+            "alexander": "Defender of mankind 👑",
+            "alexandra": "Defender of mankind 👸",
+            "alex": "Defender of people ⚔️",
+            "amanda": "Worthy of love 💕",
+            "andrew": "Strong and manly 💪",
+            "anna": "Grace and favor ✨",
+            "anthony": "Priceless and praiseworthy 🌟",
+            "ashley": "Dweller by the ash tree meadow 🌳",
+            "barbara": "Foreign and exotic 🌺",
+            "benjamin": "Son of the right hand 🙏",
+            "brian": "High, noble, and strong 👑",
+            "brittany": "From Britain, strong spirit 🇬🇧",
+            "carlos": "Free man, strong 🦅",
+            "catherine": "Pure and innocent 🤍",
+            "charles": "Free man, strong 💪",
+            "christian": "Follower of Christ ✝️",
+            "christopher": "Bearer of Christ ⭐",
+            "daniel": "God is my judge ⚖️",
+            "david": "Beloved and dear 💖",
+            "deborah": "Bee, industrious 🐝",
+            "diana": "Divine and heavenly 🌙",
+            "donald": "World ruler 🌍",
+            "dorothy": "Gift of God 🎁",
+            "edward": "Wealthy guardian 🛡️",
+            "elizabeth": "God is my oath 👸",
+            "emily": "Industrious and striving 💼",
+            "emma": "Universal and complete 🌟",
+            "eric": "Eternal ruler 👑",
+            "frank": "Free and truthful 🕊️",
+            "gary": "Spear bearer, warrior ⚔️",
+            "george": "Farmer, earth worker 🌱",
+            "grace": "Divine grace and elegance ✨",
+            "hannah": "Grace and favor 🌸",
+            "helen": "Light and bright torch 💡",
+            "henry": "Ruler of the house 🏰",
+            "isabella": "Devoted to God 👼",
+            "jacob": "Supplanter, clever 🧠",
+            "james": "Supplanter, one who follows 👥",
+            "jason": "Healer and to cure 🏥",
+            "jennifer": "Fair and smooth 🌟",
+            "jessica": "God beholds 👁️",
+            "john": "God is gracious 🙏",
+            "joseph": "God will add ➕",
+            "joshua": "God is salvation ✝️",
+            "judith": "Praised and admired 🎉",
+            "julie": "Youthful and downy 🌸",
+            "karen": "Pure and clear 💎",
+            "kevin": "Handsome and beloved 😍",
+            "kimberly": "From the royal meadow 👑",
+            "laura": "Laurel crowned with honor 🏆",
+            "linda": "Beautiful and pretty 🌹",
+            "lisa": "God is my oath 🤝",
+            "margaret": "Pearl, precious 💎",
+            "maria": "Wished for child 👶",
+            "marie": "Star of the sea ⭐",
+            "mark": "Warlike and strong 🗡️",
+            "mary": "Beloved and bitter sweet 💕",
+            "matthew": "Gift of God 🎁",
+            "michael": "Who is like God? 👼",
+            "michelle": "Who is like God? 👸",
+            "nancy": "Grace and favor 🌺",
+            "nicholas": "Victory of the people 🏆",
+            "nicole": "Victory of the people 👑",
+            "olivia": "Olive tree, peace 🕊️",
+            "patricia": "Noble and patrician 👑",
+            "patrick": "Nobleman 🎩",
+            "paul": "Small but mighty 💪",
+            "peter": "Rock, steadfast 🪨",
+            "rachel": "Ewe, gentle spirit 🐑",
+            "raymond": "Wise protector 🛡️",
+            "rebecca": "To bind, captivating 💫",
+            "richard": "Brave ruler 👑",
+            "robert": "Bright fame 🌟",
+            "ronald": "Ruler's advisor 👨‍⚖️",
+            "ruth": "Companion and friend 🤝",
+            "samuel": "God has heard 👂",
+            "sandra": "Defender of mankind 🛡️",
+            "sarah": "Princess and noble 👸",
+            "scott": "From Scotland 🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+            "sharon": "A plain, fertile 🌾",
+            "stephanie": "Crown and garland 👑",
+            "steven": "Crown and wreath 🏆",
+            "susan": "Lily, graceful 🌸",
+            "thomas": "Twin, thoughtful 👥",
+            "timothy": "Honoring God 🙏",
+            "william": "Resolute protector 🛡️",
+            
+            // Additional modern names
+            "sophia": "Wisdom and knowledge 📚",
+            "jackson": "Son of Jack, strong 💪",
+            "aiden": "Little fire, passionate 🔥",
+            "liam": "Strong-willed warrior 🗡️",
+            "noah": "Rest and comfort 😌",
+            "mason": "Stone worker, builder 🏗️",
+            "ethan": "Firm and steadfast 🪨",
+            "lucas": "Light giver 💡",
+            "logan": "Little hollow, peaceful 🏞️",
+            "chloe": "Blooming and fertile 🌸",
+            "zoe": "Life and vitality 🌿",
+            "lily": "Pure and innocent 🌺",
+            "harper": "Harp player, musical 🎵",
+            "aria": "Air, melody 🎶",
+            "maya": "Illusion, dream 🌙",
+            "riley": "Courageous 🦁",
+            "avery": "Ruler of elves 🧚‍♀️",
+            "ella": "Beautiful fairy 🧚‍♀️",
+            "mia": "Mine, beloved 💖",
+            "ava": "Bird, life 🕊️"
+        };
+
+        // Create animated stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 50;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Show personalized message with name meaning
+        function showMessage() {
+            const nameInput = document.getElementById('nameInput');
+            const messagePopup = document.getElementById('messagePopup');
+            const messageText = document.getElementById('messageText');
+            
+            const name = nameInput.value.trim();
+            
+            if (name === '') {
+                alert('Please enter your name first! 😊');
+                nameInput.focus();
+                return;
+            }
+            
+            // Get name meaning (case insensitive)
+            const nameLower = name.toLowerCase();
+            const meaning = nameMeanings[nameLower];
+            
+            // Create personalized message
+            if (meaning) {
+                messageText.innerHTML = `
+                    <span style="color: #bb77dd; font-size: 1.5rem;">${name}</span><br>
+                    <span style="color: #ffffff; font-size: 1rem; margin: 10px 0; display: block;">means</span>
+                    <span style="color: #9966cc; font-size: 1.2rem;">${meaning}</span>
+                `;
+            } else {
+                // Fallback message for names not in database
+                messageText.innerHTML = `
+                    <span style="color: #bb77dd; font-size: 1.5rem;">${name}</span><br>
+                    <span style="color: #ffffff; font-size: 1rem; margin: 10px 0; display: block;">is</span>
+                    <span style="color: #9966cc; font-size: 1.2rem;">A unique and beautiful name! ✨</span>
+                `;
+            }
+            
+            // Show popup with animation
+            messagePopup.classList.add('show');
+        }
+
+        // Close message popup
+        function closeMessage() {
+            const messagePopup = document.getElementById('messagePopup');
+            messagePopup.classList.remove('show');
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                showMessage();
+            }
+        });
+
+        // Close popup when clicking outside
+        document.addEventListener('click', function(e) {
+            const messagePopup = document.getElementById('messagePopup');
+            if (e.target === messagePopup) {
+                closeMessage();
+            }
+        });
+
+        // Initialize stars when page loads
+        window.addEventListener('load', function() {
+            createStars();
+        });
+    </script>
+</body>
+</html>
